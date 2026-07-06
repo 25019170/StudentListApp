@@ -46,6 +46,16 @@
 
 <p><strong>Contact:</strong> <%= student.contact %></p>
 
+<a href="/editStudent/<%= student.studentId %>" class="btn btn-warning">
+    Edit
+</a>
+
+<a href="/deleteStudent/<%= student.studentId %>"
+   class="btn btn-danger"
+   onclick="return confirm('Are you sure you want to delete this student?')">
+    Delete
+</a>
+
 </div>
 
 </div>

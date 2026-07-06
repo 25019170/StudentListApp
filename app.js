@@ -74,6 +74,73 @@ app.post('/addStudent', (req, res) => {
 
 });
 
+app.get('/editStudent/:id', (req, res) => {
+
+    const id = req.params.id;
+
+    const sql = "SELECT * FROM student WHERE studentId = ?";
+
+    connection.query(sql, [id], (error, results) => {
+
+        if (error) {
+            console.log(error);
+            res.send("Error retrieving student");
+        } else {
+            res.render('editStudent', {
+                student: results[0]
+            });
+        }
+
+    });
+
+});
+
+app.post('/editStudent/:id', (req, res) => {
+
+    const id = req.params.id;
+
+    const { name, dob, contact, image } = req.body;
+
+    const sql = `
+        UPDATE student
+        SET name=?, dob=?, contact=?, image=?
+        WHERE studentId=?
+    `;
+
+    connection.query(sql,
+        [name, dob, contact, image, id],
+        (error, results) => {
+
+            if (error) {
+                console.log(error);
+                res.send("Error updating student");
+            } else {
+                res.redirect('/');
+            }
+
+        });
+
+});
+
+app.get('/deleteStudent/:id', (req, res) => {
+
+    const id = req.params.id;
+
+    const sql = "DELETE FROM student WHERE studentId=?";
+
+    connection.query(sql, [id], (error, results) => {
+
+        if (error) {
+            console.log(error);
+            res.send("Error deleting student");
+        } else {
+            res.redirect('/');
+        }
+
+    });
+
+});
+
 // Start Server
 const PORT = process.env.PORT || 3000;
 
